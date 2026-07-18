@@ -4820,11 +4820,13 @@ function saveUsers(users) {
     localStorage.setItem('csUsers', JSON.stringify(users));
 }
 
-// Seed default admin if no users exist
+// Seed default admin and starter accounts if no users exist
 function ensureDefaultAdmin() {
     var users = getUsers();
     if (!users.length) {
         users.push({ username: 'admin', hash: simpleHash('admin123'), role: 'admin' });
+        users.push({ username: 'teacher1', hash: simpleHash('teacher123'), role: 'teacher' });
+        users.push({ username: 'teacher2', hash: simpleHash('teacher123'), role: 'teacher' });
         saveUsers(users);
     }
 }
