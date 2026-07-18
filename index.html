@@ -4829,6 +4829,20 @@ function ensureDefaultAdmin() {
     }
 }
 
+// Seed 13 teacher accounts (teacher1..teacher13 / password 1234) if not already present
+function ensureSeedTeachers() {
+    var users = getUsers();
+    var changed = false;
+    for (var i = 1; i <= 13; i++) {
+        var uname = 'teacher' + i;
+        if (!users.find(function(u){ return u.username.toLowerCase() === uname.toLowerCase(); })) {
+            users.push({ username: uname, hash: simpleHash('1234'), role: 'teacher' });
+            changed = true;
+        }
+    }
+    if (changed) saveUsers(users);
+}
+
 function doLogin() {
     var username = document.getElementById('loginUsername').value.trim();
     var password = document.getElementById('loginPassword').value;
@@ -4946,6 +4960,7 @@ function showApp(user) {
 
 function checkSession() {
     ensureDefaultAdmin();
+    ensureSeedTeachers();
     var session = sessionStorage.getItem('csSession');
     if (session) {
         try {
